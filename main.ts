@@ -1,8 +1,8 @@
 const fs = require('fs');
 const f = fs.readdirSync('/input')[0];
 const buf = fs.readFileSync('/input/' + f);
-let cap = 1024;
-while (cap < buf.length / 24) cap <<= 1;
+let cap=1024;
+while (cap<buf.length/24) cap<<=1;
 let starts = new Int32Array(cap), lens = new Int32Array(cap), cnts = new Int32Array(cap);
 let mask = cap - 1;
 const slots = [];
@@ -101,3 +101,4 @@ if (slots.length <= 10) {
 rows.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
 fs.writeFileSync('/output/' + f.slice(0, -2) + 'out',
   rows.map(r => r[0] + ' ' + r[1]).join('\n'));
+// open-addressing hash + quickselect top-10
